@@ -10,10 +10,8 @@
 
 | Integrante | Função Principal | Responsabilidades no Projeto |
 | :--- | :--- | :--- |
-| **Ana Carolina** | **Full-Stack, Backend & Banco de Dados** | Arquitetura do projeto, API REST em Node.js/Express (`servidor-principal.js`), autenticação com JWT e bcrypt, integração com o frontend (`cliente-api.js`), modelagem MER e script MySQL (`banco-dados-mysql.sql`), conexão com Aiven/MySQL e modo local embutido (`conexao-banco.js`), Docker e documentação. |
-| **Izabelly** | **Frontend & UI/UX Design** | Estruturação em HTML5 e estilização em CSS3 de todas as telas da aplicação (`frontend/html` e `frontend/css`), paleta de cores, layout e responsividade. |
-
----
+| **Ana Carolina** | **Full-Stack, Backend & Banco de Dados** | Arquitetura geral da aplicação, desenvolvimento da API REST em Node.js/Express,integração com o frontend via JavaScript (api.js), modelagem lógica e física do banco de dados MySQL (mysql_schema.sql), configuração do banco na nuvem (Aiven), Docker e documentação do projeto.
+| **Izabelly** | **Frontend & UI/UX Design** | Estruturação semântica de todas as páginas em HTML5, estilização visual com CSS3, definição da paleta de cores, responsividade e layout da interface do usuário.E cuidando do Kanban.
 
 ## 📌 Sobre o Projeto
 
