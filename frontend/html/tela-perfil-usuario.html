@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Jogador - Wime</title>
+  <link rel="stylesheet" href="../css/estilo-tela-perfil.css">
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <button type="button" onclick="history.back()" class="btn-voltar-top">
+        <span class="arrow">←</span>
+        <span>Voltar</span>
+      </button>
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Wime</span>
+      </div>
+    </div>
+
+    <div class="user-profile">
+      <span class="user-name">Carregando...</span>
+      <div class="profile-avatar">
+        <span class="avatar-placeholder">U</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="profile-container">
+    <section class="profile-card">
+      <div class="profile-banner"></div>
+      <div class="profile-body">
+        <div class="big-avatar" id="playerBigAvatar">...</div>
+        <h1 id="playerName">Carregando perfil...</h1>
+        <p class="player-bio" id="playerBio"></p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong id="playerLevel">-</strong>
+            <span>Nível Geral</span>
+          </div>
+          <div class="stat-box">
+            <strong id="playerMatches">0</strong>
+            <span>Partidas Jogadas</span>
+          </div>
+          <div class="stat-box">
+            <strong id="playerLocation">-</strong>
+            <span>Região</span>
+          </div>
+        </div>
+
+        <div class="interests-section">
+          <h3>🏅 Esportes de Interesse</h3>
+          <div class="tags-list" id="playerSportsTags"></div>
+        </div>
+
+        <div class="profile-footer-actions">
+          <button type="button" onclick="history.back()" class="btn-back-match">Voltar para a Sala</button>
+          <a href="tela-ajustes-conta.html" id="btnEditMyProfile" class="btn-back-match" style="display:none; text-decoration:none; text-align:center;">⚙️ Editar Meu Perfil</a>
+          <a href="tela-denuncia.html" id="btnReportProfile" class="btn-report-user">🚨 Denunciar Perfil</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/cliente-api.js"></script>
+  <script src="../js/logica-tela-perfil.js"></script>
+</body>
+</html>

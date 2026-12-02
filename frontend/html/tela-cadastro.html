@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Wime</title>
+  <link rel="stylesheet" href="../css/estilo-tela-cadastro.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .cadastro-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .cadastro-header .brand-tag {
+      display: inline-block;
+      background: #EFEFF6;
+      color: #3C3374;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #AC94DE;
+      margin-bottom: 8px;
+    }
+    .cadastro-header p {
+      font-size: 0.9rem;
+      color: #6B7280;
+      margin-top: 4px;
+    }
+    .sports-select-row,
+    .genero-select-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: #3C3374;
+      font-weight: 500;
+    }
+    .sports-select-row label,
+    .genero-select-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EFEFF6;
+      border: 1px solid #AC94DE;
+      padding: 7px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: background 0.15s ease;
+    }
+    .sports-select-row label:hover,
+    .genero-select-row label:hover {
+      background: #e3dbf7;
+    }
+    .sports-select-row input,
+    .genero-select-row input {
+      width: auto;
+      padding: 0;
+      margin: 0;
+      accent-color: #3C3374;
+    }
+    .auth-error {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #991b1b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-cadastro">
+    <div class="cadastro-header">
+      <span class="brand-tag">✦ Wime Esportes</span>
+      <h3>Crie sua Conta</h3>
+      <p>Preencha seus dados para encontrar e organizar partidas</p>
+    </div>
+
+    <div id="cadastroError" class="auth-error" role="alert"></div>
+
+    <form id="formCadastro">
+      <div class="input-group">
+        <label for="nome">Nome completo:</label>
+        <input type="text" id="nome" placeholder="Seu nome" autocomplete="name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" placeholder="nome@exemplo.com" autocomplete="email" required>
+      </div>
+
+      <div class="input-row-2">
+        <div class="input-group">
+          <label for="senha">Senha:</label>
+          <input type="password" id="senha" placeholder="Mínimo 6 caracteres" minlength="6" autocomplete="new-password" required>
+        </div>
+
+        <div class="input-group">
+          <label for="confirmarSenha">Confirmar senha:</label>
+          <input type="password" id="confirmarSenha" placeholder="Repita a senha" minlength="6" autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <div class="input-row-2">
+        <div class="input-group">
+          <label for="nivel">Nível esportivo:</label>
+          <select id="nivel">
+            <option value="Iniciante">Iniciante</option>
+            <option value="Intermediário" selected>Intermediário</option>
+            <option value="Avançado">Avançado</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="preferenciaGenero">Preferência de partida:</label>
+          <select id="preferenciaGenero">
+            <option value="Misto" selected>Misto (Todos)</option>
+            <option value="Mulher">Somente Mulher</option>
+            <option value="Homem">Somente Homem</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="foto">Foto de perfil (opcional):</label>
+        <input type="file" id="foto" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label>Esportes de interesse:</label>
+        <div class="sports-select-row">
+          <label><input type="checkbox" name="esporteCad" value="Futebol" checked> ⚽ Futebol</label>
+          <label><input type="checkbox" name="esporteCad" value="Vôlei"> 🏐 Vôlei</label>
+          <label><input type="checkbox" name="esporteCad" value="Basquete"> 🏀 Basquete</label>
+          <label><input type="checkbox" name="esporteCad" value="Futevôlei"> 🏖️ Futevôlei</label>
+          <label><input type="checkbox" name="esporteCad" value="Tênis"> 🎾 Tênis</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-cadastrar" id="btnCadastrar">Criar Perfil</button>
+    </form>
+
+    <p class="login-link">Já tem uma conta? <a href="tela-login.html">Entrar agora</a></p>
+  </div>
+
+  <script src="../js/cliente-api.js"></script>
+  <script>
+    // Só redireciona automaticamente se estiver rodando no servidor real
+    if (window.WimeAPI && WimeAPI.isRunningOnServer() && WimeAPI.getToken()) {
+      window.location.href = "tela-principal-partidas.html";
+    }
+
+    const errorBox = document.getElementById("cadastroError");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    }
+
+    function readPhotoAsBase64(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("formCadastro").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value;
+      const confirmarSenha = document.getElementById("confirmarSenha").value;
+      const nivel = document.getElementById("nivel").value;
+      const preferenciaGenero = document.getElementById("preferenciaGenero").value;
+      const esportes = Array.from(document.querySelectorAll('input[name="esporteCad"]:checked')).map((c) => c.value);
+
+      if (senha !== confirmarSenha) {
+        showError("As senhas não coincidem. Verifique e tente novamente.");
+        return;
+      }
+
+      const btn = document.getElementById("btnCadastrar");
+      btn.disabled = true;
+      btn.textContent = "Criando perfil...";
+
+      const foto = await readPhotoAsBase64(document.getElementById("foto").files[0]);
+
+      try {
+        await WimeAPI.auth.register({
+          nome,
+          email,
+          senha,
+          nivel,
+          preferencia_genero: preferenciaGenero,
+          esporte: esportes.length ? esportes : ["Futebol"],
+          foto
+        });
+        try { await WimeAPI.push.subscribe(); } catch {}
+        window.location.href = "tela-principal-partidas.html";
+      } catch (err) {
+        const message = err.message && err.message !== "Failed to fetch"
+          ? err.message
+          : "Não foi possível conectar ao servidor. Verifique se o back-end está rodando.";
+        showError(message);
+        btn.disabled = false;
+        btn.textContent = "Criar Perfil";
+      }
+    });
+  </script>
+</body>
+</html>

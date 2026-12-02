@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajuda - Wime</title>
+  <link rel="stylesheet" href="../css/estilo-tela-ajuda.css">
+</head>
+<body>
+
+  <!-- Faixa / Barra Superior -->
+  <header class="top-bar" id="ajudaTopBar">
+    <div class="top-bar-left">
+      <a href="tela-principal-partidas.html" id="btnBackTop" class="btn-voltar-top">
+        <span class="arrow">←</span>
+        <span>Voltar</span>
+      </a>
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Wime</span>
+      </div>
+    </div>
+
+    <div class="user-profile" id="loggedUserBox">
+      <span class="user-name">Carregando...</span>
+      <div class="profile-avatar" title="Perfil do Usuário">
+        <span class="avatar-placeholder">U</span>
+      </div>
+    </div>
+
+    <div id="guestActionsBox" style="display:none; gap:8px; align-items:center;">
+      <a href="tela-login.html" class="btn-voltar-top" style="text-decoration:none;">Entrar</a>
+      <a href="tela-cadastro.html" class="btn-voltar-top" style="background:var(--color-dark); color:#fff; text-decoration:none;">Criar Conta</a>
+    </div>
+  </header>
+
+  <!-- Estrutura Principal -->
+  <div class="app-layout">
+    
+    <!-- Sidebar (apenas para usuário logado) -->
+    <aside class="sidebar" id="ajudaSidebar">
+      <div class="sidebar-top">
+        <button class="menu-btn" id="menuBtn" title="Menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav class="hamburger-menu" id="hamburgerMenu">
+          <a href="tela-ajustes-conta.html" class="menu-item">⚙️ Meus Ajustes</a>
+          <a href="tela-historico-partidas.html" class="menu-item">📅 Histórico</a>
+          <a href="tela-avisos-notificacoes.html" class="menu-item">🔔 Avisos</a>
+          <a href="tela-favoritos.html" class="menu-item">⭐ Favoritos</a>
+          <a href="tela-ajuda-suporte.html" class="menu-item">❓ Ajuda</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="tela-denuncia.html" class="btn-action">denúncia</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      <section class="content-container">
+        <h2>❓ Central de Ajuda (FAQ)</h2>
+        <p class="subtitle">Encontre respostas para as dúvidas mais frequentes.</p>
+
+        <div class="faq-list">
+          <details class="faq-card">
+            <summary>Como entrar em uma partida?</summary>
+            <p>Basta navegar pelas partidas disponíveis na página principal e clicar no botão "Participar".</p>
+          </details>
+
+          <details class="faq-card">
+            <summary>Como fazer uma denúncia?</summary>
+            <p>Clique no botão "denúncia" no canto inferior da barra lateral esquerda e preencha o formulário.</p>
+          </details>
+
+          <details class="faq-card">
+            <summary>Como cancelar minha presença?</summary>
+            <p>Acesse o seu Histórico pelo menu hambúrguer ou entre na Sala da Partida e clique em "Cancelar Minha Presença".</p>
+          </details>
+
+          <details class="faq-card">
+            <summary>Como criar uma partida privada só para amigos?</summary>
+            <p>Ao clicar em "➕ Criar Partida", escolha a opção "Privada (Acessível apenas por link direto)" em Visibilidade. Depois, compartilhe o link gerado no WhatsApp ou Instagram.</p>
+          </details>
+
+          <details class="faq-card">
+            <summary>Como editar meu perfil ou excluir minha conta?</summary>
+            <p>Abra o menu lateral e clique em "Meus Ajustes" (ou clique na sua foto de perfil no topo direito). Lá você pode alterar seus dados ou excluir permanentemente sua conta.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="../js/cliente-api.js"></script>
+  <script src="../js/logica-tela-ajuda.js"></script>
+</body>
+</html>

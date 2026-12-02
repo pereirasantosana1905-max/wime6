@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wime-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: defaultdb
+      MYSQL_USER: wime_user
+      MYSQL_PASSWORD: wimepassword
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - "./backend/banco-dados-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wime-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_CLIENT: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: wime_user
+      DB_PASSWORD: wimepassword
+      DB_NAME: defaultdb
+      DB_SSL: "false"
+      DB_FALLBACK_SQLITE: "false"
+      DB_CONNECT_RETRIES: 20
+      JWT_SECRET: wime_super_secret_key_2026
+    ports:
+      - "3000:3000"
+
+volumes:
+  mysql_data:

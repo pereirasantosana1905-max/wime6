@@ -1,0 +1,14 @@
+{
+  "name": "wime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WIME - Plataforma de Partidas Esportivas",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "cd backend && npm install --no-audit --no-fund",
+    "start": "cd backend && node servidor-principal.js",
+    "local": "cd backend && npm run local"
+  }
+}

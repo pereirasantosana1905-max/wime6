@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico - Wime</title>
+  <link rel="stylesheet" href="../css/estilo-tela-historico.css">
+  <style>
+    .role-badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; font-weight: 700; margin-left: 8px; border: 1.5px solid var(--color-dark); }
+    .role-badge.org { background: var(--color-accent); color: var(--color-dark); }
+    .role-badge.part { background: var(--color-gray-light); color: var(--color-dark); }
+    .btn-cancel-slot { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+    .btn-open-room { background: var(--color-dark); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin-top: 10px; display: inline-block; margin-right: 8px; }
+    .played-with { margin-top: 8px; font-size: 0.85rem; color: var(--color-dark); }
+    .played-with a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+    .played-with a:hover { text-decoration: underline; }
+    .empty-state { background: var(--color-white); border: 1.5px dashed var(--color-secondary); border-radius: 10px; padding: 20px; text-align: center; color: var(--color-gray-text); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <a href="tela-principal-partidas.html" class="btn-voltar-top">
+        <span class="arrow">←</span>
+        <span>Voltar</span>
+      </a>
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Wime</span>
+      </div>
+    </div>
+
+    <div class="user-profile">
+      <span class="user-name">Carregando...</span>
+      <div class="profile-avatar" title="Perfil do Usuário">
+        <span class="avatar-placeholder">U</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="menu-btn" id="menuBtn" title="Menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav class="hamburger-menu" id="hamburgerMenu">
+          <a href="tela-ajustes-conta.html" class="menu-item">⚙️ Meus Ajustes</a>
+          <a href="tela-historico-partidas.html" class="menu-item">📅 Histórico</a>
+          <a href="tela-avisos-notificacoes.html" class="menu-item">🔔 Avisos</a>
+          <a href="tela-favoritos.html" class="menu-item">⭐ Favoritos</a>
+          <a href="tela-ajuda-suporte.html" class="menu-item">❓ Ajuda</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="tela-denuncia.html" class="btn-action">denúncia</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="content-container">
+        <h2>📅 Próximas Partidas Confirmadas</h2>
+        <p class="subtitle">Gerencie sua presença ou partidas que você organizou.</p>
+
+        <div class="cards-list" id="upcomingList" style="margin-bottom: 28px;">
+          <div class="empty-state">Carregando suas partidas...</div>
+        </div>
+
+        <h2>📜 Histórico de Partidas Passadas</h2>
+        <p class="subtitle">Relembre os locais e as pessoas com quem você jogou.</p>
+
+        <div class="cards-list" id="pastList">
+          <div class="empty-state">Carregando histórico...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/cliente-api.js"></script>
+  <script src="../js/logica-tela-historico.js"></script>
+</body>
+</html>

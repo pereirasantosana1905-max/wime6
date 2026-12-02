@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoritos - Wime</title>
+  <link rel="stylesheet" href="../css/estilo-tela-favoritos.css">
+</head>
+<body>
+
+  <!-- Faixa / Barra Superior -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <a href="tela-principal-partidas.html" class="btn-voltar-top">
+        <span class="arrow">←</span>
+        <span>Voltar</span>
+      </a>
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Wime</span>
+      </div>
+    </div>
+
+    <div class="user-profile">
+      <span class="user-name">Nome do Usuário</span>
+      <div class="profile-avatar" title="Perfil do Usuário">
+        <span class="avatar-placeholder">U</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Estrutura Principal -->
+  <div class="app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="menu-btn" id="menuBtn" title="Menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav class="hamburger-menu" id="hamburgerMenu">
+          <a href="tela-ajustes-conta.html" class="menu-item">⚙️ Meus Ajustes</a>
+          <a href="tela-historico-partidas.html" class="menu-item">📅 Histórico</a>
+          <a href="tela-avisos-notificacoes.html" class="menu-item">🔔 Avisos</a>
+          <a href="tela-favoritos.html" class="menu-item">⭐ Favoritos</a>
+          <a href="tela-ajuda-suporte.html" class="menu-item">❓ Ajuda</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="tela-denuncia.html" class="btn-action">denúncia</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      <section class="content-container">
+        <h2>⭐ Quadras e Partidas Frequentadas</h2>
+        <p class="subtitle">Acesse rapidamente os locais das partidas que você já participou ou organizou.</p>
+
+        <div class="cards-list" id="favoritesList">
+          <div class="info-card">
+            <p>Carregando seus locais...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="../js/cliente-api.js"></script>
+  <script src="../js/logica-tela-favoritos.js"></script>
+</body>
+</html>

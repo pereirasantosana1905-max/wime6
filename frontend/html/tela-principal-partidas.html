@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wime - Buscar Partidas e Grupos</title>
+  <link rel="stylesheet" href="../css/estilo-tela-principal.css">
+  <style>
+    .filter-select { width: 100%; padding: 6px 8px; margin-bottom: 8px; border-radius: 6px; border: 2px solid var(--color-dark); color: var(--color-dark); font-size: 0.85rem; font-weight: 600; background: var(--color-white); }
+    .slots-highlight { display: inline-block; background: var(--color-gray-light); color: var(--color-dark); border: 1.5px solid var(--color-dark); font-weight: 700; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-top: 6px; }
+    .slots-highlight.full { background: #fee2e2; color: #991b1b; border-color: #991b1b; }
+    .visibility-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; background: var(--color-accent); color: var(--color-dark); border: 1px solid var(--color-dark); margin-left: 6px; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn-share { background: #25D366; color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.88rem; font-weight: 600; }
+    .btn-room { background: var(--color-dark); color: var(--color-white); text-decoration: none; padding: 0.65rem 1rem; border-radius: 6px; font-size: 0.88rem; font-weight: 600; }
+    .btn-join.joined { background: var(--color-secondary); color: var(--color-dark); border: 1.5px solid var(--color-dark); }
+    .validation-banner { background: var(--color-white); border: 2px solid var(--color-dark); padding: 12px 16px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .validation-banner.hidden { display: none; }
+    .onboarding-steps { text-align: center; padding: 10px 0; }
+    .onboarding-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .step-dots { display: flex; justify-content: center; gap: 6px; margin: 14px 0; }
+    .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-gray-light); border: 1px solid var(--color-dark); }
+    .step-dot.active { background: var(--color-primary); width: 20px; border-radius: 4px; }
+    .sidebar-map { position: relative; overflow: hidden; padding: 0; }
+    #wimeMap { width: 100%; height: 100%; z-index: 1; }
+    .map-radius-pill { position: absolute; bottom: 6px; right: 6px; z-index: 500; background: var(--color-dark); color: var(--color-white); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <a href="tela-principal-partidas.html" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Wime</span>
+      </a>
+    </div>
+
+    <div class="user-profile">
+      <button id="btnOpenOnboarding" class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;">? Como funciona</button>
+      <span class="user-name" id="headerUserName">Nome do Usuário</span>
+      <a href="tela-ajustes-conta.html" id="headerAvatarBox" class="profile-avatar" title="Ir ao Perfil" style="text-decoration:none;">
+        <span class="avatar-placeholder">U</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Estrutura Principal -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Lateral -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="menu-btn" id="menuBtn" title="Menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <!-- Menu Hambúrguer -->
+        <nav class="hamburger-menu" id="hamburgerMenu">
+          <a href="tela-ajustes-conta.html" class="menu-item">⚙️ Meus Ajustes</a>
+          <a href="tela-historico-partidas.html" class="menu-item">📅 Histórico</a>
+          <a href="tela-avisos-notificacoes.html" class="menu-item">🔔 Avisos</a>
+          <a href="tela-favoritos.html" class="menu-item">⭐ Favoritos</a>
+          <a href="tela-ajuda-suporte.html" class="menu-item">❓ Ajuda</a>
+          <a href="#" class="menu-item" id="btnMenuLogout" style="color:#991b1b;">🚪 Sair da Conta</a>
+
+          <div class="menu-divider"></div>
+          <a href="#" class="menu-item" id="menuLogout" style="color:#dc2626;">🚪 Sair (Logout)</a>
+
+          <div class="menu-divider"></div>
+          <div class="menu-filters">
+            <p class="filter-title">Tipo:</p>
+            <select id="typeFilter" class="filter-select">
+              <option value="todos" selected>Todos (Partidas e Grupos)</option>
+              <option value="partida">Partidas Marcadas</option>
+              <option value="grupo">Grupos de Interesse</option>
+            </select>
+
+            <p class="filter-title">Modalidade de Gênero:</p>
+            <select id="genderFilter" class="filter-select">
+              <option value="todos" selected>Todas (Misto, Mulher, Homem)</option>
+              <option value="Misto">Misto</option>
+              <option value="Mulher">Mulher</option>
+              <option value="Homem">Homem</option>
+            </select>
+
+            <p class="filter-title">Filtrar Esporte / Lazer:</p>
+            <button class="sidebar-item filter-btn active" data-sport="todos">Todos</button>
+            <button class="sidebar-item filter-btn" data-sport="futebol">Futebol</button>
+            <button class="sidebar-item filter-btn" data-sport="volei">Vôlei</button>
+            <button class="sidebar-item filter-btn" data-sport="basquete">Basquete</button>
+            <button class="sidebar-item filter-btn" data-sport="xadrez">Xadrez</button>
+            <button class="sidebar-item filter-btn" data-sport="tabuleiro">Tabuleiro</button>
+            <button class="sidebar-item filter-btn" data-sport="tenis">Tênis</button>
+
+            <p class="filter-title" style="margin-top: 8px;">Raio de Distância:</p>
+            <select id="radiusFilter" class="filter-select">
+              <option value="15" selected>Até 15 km</option>
+              <option value="10">Até 10 km</option>
+              <option value="5">Até 5 km</option>
+            </select>
+
+            <p class="filter-title">Filtrar por Data:</p>
+            <select id="dateFilter" class="filter-select">
+              <option value="todas" selected>Todas as datas</option>
+              <option value="hoje">Apenas hoje</option>
+              <option value="fimdesemana">Este final de semana</option>
+              <option value="adefinir">Data a combinar</option>
+            </select>
+          </div>
+        </nav>
+
+        <!-- Botão Criar Partida / Grupo -->
+        <button class="btn-create-match" id="btnCreateMatch">➕ Criar Partida / Grupo</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="tela-denuncia.html" class="btn-action">denúncia</a>
+      </div>
+    </aside>
+
+    <!-- Área de Conteúdo Principal -->
+    <main class="main-content">
+
+      <!-- Banner de Validação Pós-Partida -->
+      <div id="postMatchValidation" class="validation-banner hidden">
+        <div>
+          <strong>✅ Validação de Partida:</strong> <span id="validationMatchText"></span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-join" id="btnValidateYes" style="padding: 6px 12px; font-size: 0.85rem;">Sim, aconteceu</button>
+          <button class="btn-secondary" id="btnValidateNo" style="padding: 6px 12px; font-size: 0.85rem;">Não ocorreu</button>
+        </div>
+      </div>
+      
+      <!-- Barra de Busca -->
+      <section class="search-section">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Buscar por esporte, local ou horário..." class="search-input">
+          <button class="btn-search" id="btnSearch">Buscar</button>
+        </div>
+      </section>
+
+      <!-- Modal de Onboarding -->
+      <div id="onboardingModal" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>Bem-vindo ao Wime!</h3>
+            <button class="btn-close-modal" id="btnCloseOnboarding">✕</button>
+          </div>
+          <div class="onboarding-steps" id="onboardingContent"></div>
+          <div class="step-dots" id="onboardingDots"></div>
+          <div class="button-group" style="justify-content: space-between;">
+            <button type="button" class="btn-secondary" id="btnSkipOnboarding">Pular</button>
+            <button type="button" class="btn-join" id="btnNextOnboarding">Próximo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Criação de Partida -->
+      <div id="createMatchModal" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>➕ Criar Nova Partida</h3>
+            <button class="btn-close-modal" id="btnCloseModal">✕</button>
+          </div>
+          <form id="formCreateMatch">
+            <div class="input-group">
+              <label for="matchType">O que você quer criar?</label>
+              <select id="matchType" class="custom-input" required>
+                <option value="partida">Partida com data marcada</option>
+                <option value="grupo">Grupo de Interesse (combinar data depois)</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="titleMatch">Nome / Título</label>
+              <input type="text" id="titleMatch" class="custom-input" placeholder="Ex: Xadrez no Parque ou Futebol de Terça" required>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="sportCategory">Esporte / Atividade</label>
+                <select id="sportCategory" class="custom-input" required>
+                  <option value="futebol">Futebol</option>
+                  <option value="volei">Vôlei</option>
+                  <option value="basquete">Basquete</option>
+                  <option value="futevolei">Futevôlei</option>
+                  <option value="tenis">Tênis</option>
+                  <option value="xadrez">Xadrez</option>
+                  <option value="tabuleiro">Jogos de Tabuleiro</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="maxPlayersMatch">Total de Vagas</label>
+                <input type="number" id="maxPlayersMatch" class="custom-input" min="2" max="40" value="10" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="locationMatch">Local / Ponto de Encontro</label>
+              <input type="text" id="locationMatch" class="custom-input" placeholder="Ex: Quadra Central ou Praça da Espanha" required>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 8px;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+                <input type="checkbox" id="flexibleDateCheck">
+                <span>Data e horário a combinar com os participantes</span>
+              </label>
+            </div>
+            
+            <div class="input-row" id="dateTimeRow">
+              <div class="input-group">
+                <label for="dateMatch">Data</label>
+                <input type="date" id="dateMatch" class="custom-input" required>
+              </div>
+              <div class="input-group">
+                <label for="timeMatch">Horário</label>
+                <input type="time" id="timeMatch" class="custom-input" required>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="genderCategory">Categoria de Gênero</label>
+                <select id="genderCategory" class="custom-input" required>
+                  <option value="Misto" selected>Misto</option>
+                  <option value="Mulher">Mulher</option>
+                  <option value="Homem">Homem</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="visibilityMatch">Visibilidade da Partida</label>
+                <select id="visibilityMatch" class="custom-input" required>
+                  <option value="publica">Pública (Visível no mapa e busca)</option>
+                  <option value="privada">Privada (Acessível apenas por link direto)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="button-group">
+              <button type="button" class="btn-secondary" id="btnCancelModal">Cancelar</button>
+              <button type="submit" class="btn-join">Publicar Partida</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal de Compartilhamento -->
+      <div id="shareModal" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>📲 Convidar Amigos</h3>
+            <button class="btn-close-modal" id="btnCloseShare">✕</button>
+          </div>
+          <p style="margin-bottom: 12px; font-size: 0.9rem;">Compartilhe o link direto da partida <strong id="shareMatchTitle"></strong>:</p>
+          <input type="text" id="shareLinkInput" class="custom-input" readonly style="margin-bottom: 12px;">
+          <div class="button-group" style="flex-wrap: wrap;">
+            <a id="btnShareWhatsApp" href="#" target="_blank" class="btn-join" style="background:#25D366; text-decoration:none; text-align:center;">WhatsApp</a>
+            <button type="button" id="btnShareInstagram" class="btn-join" style="background:var(--color-secondary); color:var(--color-dark);">Copiar p/ Instagram</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Partidas -->
+      <section class="matches-list" id="matchesList"></section>
+    </main>
+
+  </div>
+
+  <script src="../js/cliente-api.js"></script>
+  <script src="../js/logica-tela-principal.js"></script>
+</body>
+</html>

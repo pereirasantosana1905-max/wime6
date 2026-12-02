@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Wime</title>
+  <link rel="stylesheet" href="../css/estilo-tela-login.css">
+  <style>
+    .auth-error {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #991b1b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .form-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -6px;
+      margin-bottom: 4px;
+    }
+    .forgot-link {
+      font-size: 0.82rem;
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .forgot-link:hover {
+      text-decoration: underline;
+      color: var(--color-dark);
+    }
+    .showcase-list {
+      list-style: none;
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--color-dark);
+    }
+    .showcase-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--color-secondary);
+    }
+    @media (max-width: 860px) {
+      .navbar { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .main-container { padding: 1.5rem 1.25rem; flex-direction: column; }
+      .showcase-section { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="navbar">
+    <a href="tela-inicial.html" class="logo" style="text-decoration:none;">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Wime</span>
+    </a>
+    <nav class="nav-links">
+      <a href="tela-inicial.html">Início</a>
+      <a href="tela-ajuda-suporte.html">Como funciona</a>
+      <a href="tela-cadastro.html">Criar conta</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn-outline" onclick="window.location.href='tela-ajuda-suporte.html'">Ajuda</button>
+      <button type="button" class="btn-primary" onclick="window.location.href='tela-cadastro.html'">Criar Conta</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-container">
+
+    <!-- Lado Esquerdo: Login -->
+    <section class="login-section">
+      <div class="headline">
+        <h1>Crie suas partidas,<br>Jogue em qualquer lugar.</h1>
+        <p>Entre com seu e-mail e senha para encontrar jogos na sua região.</p>
+      </div>
+
+      <div class="card-login">
+        <div id="loginError" class="auth-error" role="alert"></div>
+
+        <form class="form" id="formLogin">
+          <div class="input-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="nome@exemplo.com" autocomplete="email" required>
+          </div>
+
+          <div class="input-field">
+            <label for="password">Senha</label>
+            <input type="password" id="password" placeholder="Sua senha" autocomplete="current-password" required>
+          </div>
+
+          <div class="form-footer-row">
+            <a href="tela-ajuda-suporte.html" class="forgot-link">Precisa de ajuda para entrar?</a>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnLogin">Entrar na Conta</button>
+        </form>
+
+        <div class="signup-prompt">
+          <span>Ainda não tem conta?</span>
+          <a href="tela-cadastro.html">Cadastre-se gratuitamente</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lado Direito: Mostruário -->
+    <section class="showcase-section">
+      <div class="showcase-card">
+        <div class="badge">Comunidade Wime</div>
+        <h2>Seu próximo jogo a poucos cliques</h2>
+        <p>Encontre partidas abertas perto de você e organize seus times sem complicação.</p>
+
+        <ul class="showcase-list">
+          <li>📍 Mapa interativo com raio de 5 a 15 km</li>
+          <li>⚡ Confirme sua vaga em poucos cliques</li>
+          <li>💬 Chat exclusivo para participantes da partida</li>
+          <li>📲 Convide amigos pelo WhatsApp e Instagram</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../js/cliente-api.js"></script>
+  <script>
+    // Só redireciona automaticamente quando estiver rodando no servidor real
+    if (window.WimeAPI && WimeAPI.isRunningOnServer() && WimeAPI.getToken()) {
+      window.location.href = "tela-principal-partidas.html";
+    }
+
+    const loginErrorBox = document.getElementById("loginError");
+
+    function showLoginError(msg) {
+      loginErrorBox.textContent = msg;
+      loginErrorBox.style.display = "block";
+    }
+
+    document.getElementById("formLogin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginErrorBox.style.display = "none";
+
+      const btn = document.getElementById("btnLogin");
+      btn.disabled = true;
+      btn.textContent = "Entrando...";
+
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("password").value;
+
+      try {
+        await WimeAPI.auth.login(email, senha);
+        try { await WimeAPI.push.subscribe(); } catch {}
+        window.location.href = "tela-principal-partidas.html";
+      } catch (err) {
+        const message = err.message && err.message !== "Failed to fetch"
+          ? err.message
+          : "Não foi possível conectar ao servidor. Verifique se o back-end está rodando.";
+        showLoginError(message);
+        btn.disabled = false;
+        btn.textContent = "Entrar na Conta";
+      }
+    });
+  </script>
+</body>
+</html>

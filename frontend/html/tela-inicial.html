@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wime - Encontre e Organize Partidas Esportivas</title>
+  <link rel="stylesheet" href="../css/estilo-tela-inicial.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="landing-dark">
+
+  <!-- Ornamentos geométricos dos cantos -->
+  <div class="corner-decor top-left" aria-hidden="true">
+    <svg width="130" height="130" viewBox="0 0 130 130" fill="none">
+      <defs>
+        <pattern id="stripes-tl" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2" />
+        </pattern>
+      </defs>
+      <circle cx="15" cy="35" r="32" fill="url(#stripes-tl)" />
+      <circle cx="52" cy="48" r="24" stroke="#FFFFFF" stroke-width="1.5" />
+      <path d="M 10 95 A 12 12 0 0 1 10 119 Z" fill="#FFFFFF" />
+    </svg>
+  </div>
+
+  <div class="corner-decor top-right" aria-hidden="true">
+    <svg width="90" height="110" viewBox="0 0 90 110" fill="none">
+      <circle cx="80" cy="15" r="36" stroke="#FFFFFF" stroke-width="1.5" />
+      <path d="M 80 65 A 10 10 0 0 0 80 85 Z" fill="#FFFFFF" />
+    </svg>
+  </div>
+
+  <div class="corner-decor bottom-right" aria-hidden="true">
+    <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+      <defs>
+        <pattern id="stripes-br" width="6" height="6" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2" />
+        </pattern>
+      </defs>
+      <circle cx="135" cy="100" r="45" fill="url(#stripes-br)" />
+      <circle cx="95" cy="112" r="11" fill="#FFFFFF" />
+      <circle cx="105" cy="148" r="28" stroke="#FFFFFF" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- Conteúdo Principal Centralizado -->
+  <main class="landing-wrapper">
+    <div class="brand-hero">
+      <img
+        id="brandLogoImg"
+        src="../img/logo-wime.jpeg"
+        alt="Wime Desde 2026"
+        class="brand-logo-img"
+      >
+    </div>
+
+    <div class="landing-heading">
+      <h1>ENCONTRE SUA PRÓXIMA PARTIDA</h1>
+      <p>Entre ou crie sua conta para jogar perto de você</p>
+    </div>
+
+    <!-- Barras brancas arredondadas de navegação / acesso rápido -->
+    <nav class="pill-menu" aria-label="Opções de acesso">
+      <button type="button" class="pill-btn" data-action="login">
+        <span class="pill-icon">✉</span>
+        <span class="pill-label">Entrar com E-mail</span>
+      </button>
+
+      <button type="button" class="pill-btn" data-action="cadastro">
+        <span class="pill-icon">✦</span>
+        <span class="pill-label">Criar Nova Conta</span>
+      </button>
+
+      <button type="button" class="pill-btn" data-action="explorar">
+        <span class="pill-icon">⚽</span>
+        <span class="pill-label">Explorar Partidas</span>
+      </button>
+
+      <button type="button" class="pill-btn" data-action="ajuda">
+        <span class="pill-icon">?</span>
+        <span class="pill-label">Como Funciona</span>
+      </button>
+    </nav>
+  </main>
+
+  <script src="../js/cliente-api.js"></script>
+  <script src="../js/logica-tela-inicial.js" defer></script>
+</body>
+</html>
